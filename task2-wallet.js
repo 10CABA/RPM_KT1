@@ -18,6 +18,33 @@
 
 class Wallet {
   // ваш код здесь
+  #money = 0
+
+  constructor(owner) {
+    this.owner = owner
+  }
+
+  get money() {
+    return this.#money
+  }
+
+  add(value) {
+    if (value<=0) {
+      throw new Error("Сумма должна быть положительной")
+    }
+
+    this.#money += value
+    return this.#money
+  }
+
+  spend(value) {
+    if (value>this.#money) {
+      throw new Error("Не хватает денег")
+    }
+
+    this.#money -= value
+    return this.#money
+  }
 }
 
 // ===== Проверки — не меняйте код ниже =====

@@ -17,7 +17,36 @@
 'use strict';
 
 // ваш код здесь
+function addTracks(title, artist) {
+  const newTrack = {title: title, artist: artist}
+  this.tracks.push(newTrack)
+}
 
+function tracksCount() {
+  return this.tracks.length
+}
+
+function byArtist(artist) {
+  const a = []
+  for (let i=0; i<this.tracks.length; i++) {
+    if (this.tracks[i].artist === artist) {
+      a.push(this.tracks[i].title)
+    }
+  }
+  return a
+}
+
+function clearTracks() {
+  this.tracks = []
+}
+
+const playlist = {
+  tracks: [],
+  add: addTracks,
+  count: tracksCount,
+  byArtist: byArtist,
+  clear: clearTracks
+}
 
 
 // ===== Проверки — не меняйте код ниже =====
